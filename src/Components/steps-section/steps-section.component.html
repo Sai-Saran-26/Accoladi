@@ -1,0 +1,41 @@
+<div class="section-two">
+    <div class="top-section">
+        <div class="text-container">
+            <div class="watermark">STARTING POINT</div>
+            <div class="text-content">
+                <span>College-bound, but you're unsure where to start?</span>
+                <strong>This is the starting point.</strong>
+                <span class="text-align">From choosing the right school to applying, we’ve got you covered. Let us help you navigate the journey with confidence!</span>
+            </div>
+        </div>
+    </div>
+    <div class="bottom-section">
+        <div class="left-section">
+            <div class="steps-container">
+                <div class="step-content">
+                    <h3 class="step-number">STEP {{this.currentStep+1}}</h3>
+                    <h2 class="step-title">{{this.steps[this.currentStep].title}}</h2>
+                    <p class="step-description">{{this.steps[this.currentStep].description}}</p>
+                    <p class="articles">📚 Related Articles:</p>
+                    <a class="step-articles" href="{{this.steps[this.currentStep].articles}}">Articles</a>
+                    <div class="step-buttons">
+                        <button class="step-btns" (click)="previousStep()">‹</button>
+                        <button class="step-btns" (click)="nextStep()">›</button>
+                    </div>
+                    <div class="stepper">
+                        <div class="stepper-line"></div>
+                        <div class="stepper-elements-container">
+                            <div class="stepper-elements" *ngFor="let step of steps; let i = index">
+                                <span [ngClass]="{'active-step': i === currentStep}" class="stepper-number">{{i+1}}</span>
+                                <div [ngClass]="{'active-step-circle': i === currentStep}" class="stepper-circle"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="right-section">
+            <img [src]="this.steps[this.currentStep].image" alt="step-image">
+        </div>
+    </div>
+</div>
